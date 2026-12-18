@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OnlyPans — 100% Free CC0 Cookware Discovery</title>
+  <meta name="description" content="A zero-dependency, CC0-licensed cookware discovery feed inspired by Pinterest, Netflix, and Spotify recommendation UX. All heat, zero paywalls, full credits." />
+  <meta name="theme-color" content="#00aff0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2300aff0'/%3E%3Ccircle cx='28' cy='32' r='16' fill='%23fff'/%3E%3Ccircle cx='28' cy='32' r='11' fill='%230f172a'/%3E%3Crect x='41' y='28' width='18' height='8' rx='4' fill='%23fff'/%3E%3Ccircle cx='24' cy='28' r='2.5' fill='%23fb923c'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <div class="app-shell">
+    <!-- Left Sidebar (Desktop) -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <button class="brand" data-nav="home" aria-label="OnlyPans home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32" fill="none">
+            <rect width="40" height="40" rx="11" fill="currentColor"/>
+            <circle cx="17.5" cy="20" r="10" fill="#ffffff"/>
+            <circle cx="17.5" cy="20" r="6.8" fill="#0f172a"/>
+            <circle cx="15" cy="17.5" r="1.8" fill="#fb923c"/>
+            <rect x="26" y="17.5" width="10.5" height="5" rx="2.5" fill="#ffffff"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Only<span>Pans</span></strong>
+          <small>100% CC0 · FREE</small>
+        </span>
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-btn is-active" data-nav="home">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+          <span>For You</span>
+        </button>
+        <button class="nav-btn" data-nav="explore">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Explore Grid</span>
+        </button>
+        <button class="nav-btn" data-nav="creators">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          <span>Creators</span>
+          <span class="nav-badge" id="badge-creators">8</span>
+        </button>
+        <button class="nav-btn" data-nav="saved">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+          <span>Saved</span>
+          <span class="nav-badge" id="badge-saved">0</span>
+        </button>
+        <button class="nav-btn" data-nav="credits">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h6"/></svg>
+          <span>Credits &amp; CC0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-cta">
+        <button class="btn-primary btn-block" id="btn-open-quiz">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          Find Your Pan-mate
+        </button>
+        <button class="btn-secondary btn-block" id="btn-roulette">
+          Heat Roulette
+        </button>
+      </div>
+
+      <div class="sidebar-profile" id="taste-summary-card">
+        <div class="taste-header">
+          <span class="status-dot" aria-hidden="true"></span>
+          <strong>Taste Engine</strong>
+          <button class="link-btn" id="btn-reset-taste" title="Reset your likes, saves, quiz, and hidden items">Reset</button>
+        </div>
+        <p id="taste-summary-text">Cold start mode — like a pan, take the quiz, or follow a creator to personalize your feed.</p>
+        <div class="taste-stats">
+          <span><b id="stat-likes">0</b> likes</span>
+          <span><b id="stat-saved">0</b> saved</span>
+          <span><b id="stat-hidden">0</b> hidden</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="icon-pill" id="btn-theme-toggle" aria-label="Toggle dark mode">
+          <span id="theme-label">Midnight Simmer</span>
+        </button>
+        <p class="tiny-note">No cookies sent anywhere. All preferences live in your browser's <code>localStorage</code>.</p>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="content-wrap">
+      <!-- Sticky Top Bar -->
+      <header class="topbar">
+        <div class="mobile-brand">
+          <button class="brand brand-compact" data-nav="home" aria-label="OnlyPans home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" width="28" height="28" fill="none">
+                <rect width="40" height="40" rx="11" fill="currentColor"/>
+                <circle cx="17.5" cy="20" r="10" fill="#ffffff"/>
+                <circle cx="17.5" cy="20" r="6.8" fill="#0f172a"/>
+                <circle cx="15" cy="17.5" r="1.8" fill="#fb923c"/>
+                <rect x="26" y="17.5" width="10.5" height="5" rx="2.5" fill="#ffffff"/>
+              </svg>
+            </span>
+            <span class="brand-text"><strong>Only<span>Pans</span></strong></span>
+          </button>
+        </div>
+
+        <form class="search-bar" id="search-form" role="search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="search-input" placeholder="Search cast iron, wok, copper, @iron.daddy, sizzling..." autocomplete="off" aria-label="Search cookware" />
+          <button type="button" class="clear-search" id="btn-clear-search" aria-label="Clear search" hidden>×</button>
+        </form>
+
+        <div class="topbar-actions">
+          <span class="free-tier-pill" title="Every single photo is CC0 1.0 or Public Domain">$0.00/mo · CC0</span>
+          <button class="btn-icon-only" id="btn-mobile-quiz" aria-label="Find Your Pan-mate quiz" title="Find Your Pan-mate">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6z"/></svg>
+          </button>
+          <button class="btn-icon-only" id="btn-open-refs" aria-label="UX and design references" title="UX & Design References">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 10v6"/><circle cx="12" cy="7" r="0.8" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Category Strip -->
+      <div class="category-bar" id="category-bar" role="tablist" aria-label="Cookware categories"></div>
+
+      <!-- Active View Container -->
+      <main id="main-content" class="main-content" tabindex="-1">
+        <!-- HOME / FOR YOU -->
+        <section id="view-home" class="view">
+          <div class="hero-card">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">
+                <span class="pill-blue">Verified CC0 Feed</span>
+                <span class="pill-heat" id="hero-count-pill">Loading pans...</span>
+              </div>
+              <h1>Hot cookware in your kitchen. Zero paywalls.</h1>
+              <p>A culinary parody feed powered by a client-side recommendation engine. Every frying pan, Dutch oven, wok, and museum relic is real <strong>CC0 / Public Domain</strong> with original attribution.</p>
+              <div class="hero-actions">
+                <button class="btn-primary" id="btn-hero-quiz">Take the 15-sec Pan-mate Quiz</button>
+                <button class="btn-secondary" data-nav="credits">View All CC0 Credits</button>
+                <button class="btn-ghost" id="btn-hero-refs">UX References</button>
+              </div>
+            </div>
+            <div class="hero-spotlight" id="hero-spotlight" aria-label="Top recommendation spotlight"></div>
+          </div>
+
+          <!-- Top Creators Strip -->
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <h2>Featured Cookware Creators</h2>
+                <p>Click a creator to filter their feed, or follow for instant recommendation boosts.</p>
+              </div>
+              <button class="link-btn" data-nav="creators">See all creators →</button>
+            </div>
+            <div class="creator-strip" id="creator-strip"></div>
+          </div>
+
+          <!-- Netflix-style Recommendation Rows -->
+          <div id="carousel-rows"></div>
+
+          <!-- Main Discovery Masonry -->
+          <div class="section-block">
+            <div class="section-head">
+              <div>
+                <h2 id="home-grid-title">Your Ranked Discovery Feed</h2>
+                <p id="home-grid-subtitle">Weighted by your likes, saves, quiz taste profile, creator follows, and a 15% serendipity boost.</p>
+              </div>
+              <div class="controls-inline">
+                <label class="sr-only" for="sort-select">Sort feed</label>
+                <select id="sort-select" class="select-clean">
+                  <option value="recommended">For You (Ranked)</option>
+                  <option value="heat">Hottest First</option>
+                  <option value="saved">Most Popular</option>
+                  <option value="classic">Oldest / Classic Vibe</option>
+                </select>
+                <div class="layout-toggle" role="group" aria-label="Grid layout">
+                  <button class="toggle-btn is-active" data-layout="masonry" title="Pinterest Masonry">Masonry</button>
+                  <button class="toggle-btn" data-layout="grid" title="Uniform Cards">Grid</button>
+                </div>
+              </div>
+            </div>
+            <div class="pan-grid is-masonry" id="home-grid"></div>
+          </div>
+        </section>
+
+        <!-- EXPLORE -->
+        <section id="view-explore" class="view" hidden>
+          <div class="section-head">
+            <div>
+              <h1 class="page-title" id="explore-title">Explore Every Pan &amp; Pot</h1>
+              <p id="explore-subtitle">Filter by category, material, heat level, or search keywords. Hover to save, like, or hide.</p>
+            </div>
+            <div class="controls-inline">
+              <select id="material-filter" class="select-clean" aria-label="Filter by material">
+                <option value="all">All Materials</option>
+              </select>
+              <select id="heat-filter" class="select-clean" aria-label="Filter by heat rating">
+                <option value="0">Any Heat</option>
+                <option value="3">3+ Simmer &amp; Up</option>
+                <option value="4">4+ High Heat</option>
+                <option value="5">5 Wok Hei Inferno</option>
+              </select>
+              <button class="btn-secondary btn-sm" id="btn-clear-filters">Clear</button>
+            </div>
+          </div>
+          <div class="pan-grid is-masonry" id="explore-grid"></div>
+          <div class="empty-state" id="explore-empty" hidden>
+            <h3>No pans matched that vibe.</h3>
+            <p>Even OnlyPans has limits. Try loosening your filters or resetting hidden items.</p>
+            <button class="btn-primary" id="btn-reset-filters-empty">Show All Cookware</button>
+          </div>
+        </section>
+
+        <!-- CREATORS -->
+        <section id="view-creators" class="view" hidden>
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">OnlyPans Creators</h1>
+              <p>Parody cookware personas grouping our real CC0 archive. Subscribing is always <strong>$0.00/mo</strong> and trains your recommendation engine.</p>
+            </div>
+          </div>
+          <div class="creators-grid" id="creators-grid"></div>
+        </section>
+
+        <!-- SAVED -->
+        <section id="view-saved" class="view" hidden>
+          <div class="section-head">
+            <div>
+              <h1 class="page-title">Your Saved Drawer</h1>
+              <p>Private stash stored locally in your browser. Zero accounts, zero judgment.</p>
+            </div>
+            <div class="controls-inline">
+              <button class="tab-pill is-active" data-saved-tab="saved">Bookmarked (<span id="tab-saved-count">0</span>)</button>
+              <button class="tab-pill" data-saved-tab="liked">Sizzled / Liked (<span id="tab-liked-count">0</span>)</button>
+              <button class="tab-pill" data-saved-tab="hidden">Hidden (<span id="tab-hidden-count">0</span>)</button>
+            </div>
+          </div>
+          <div class="pan-grid is-grid" id="saved-grid"></div>
+          <div class="empty-state" id="saved-empty" hidden>
+            <h3>Your pan rack is empty.</h3>
+            <p>Tap the bookmark or flame icon on anything that makes your heart simmer.</p>
+            <button class="btn-primary" data-nav="explore">Browse Cookware</button>
+          </div>
+        </section>
+
+        <!-- CREDITS & CC0 -->
+        <section id="view-credits" class="view" hidden>
+          <div class="credits-hero">
+            <div>
+              <h1 class="page-title">Credits, Provenance &amp; CC0 Archive</h1>
+              <p>CC0 allows free reuse without permission, and leaving references is good kitchen etiquette. Every photo in this repository came from official public APIs, passed <code>CC0 1.0</code> or <code>Public Domain</code> checks, and is listed below with its original details.</p>
+            </div>
+            <div class="credits-actions">
+              <button class="btn-primary" id="btn-copy-all-md">Copy All as Markdown</button>
+              <button class="btn-secondary" id="btn-download-json">Download JSON</button>
+            </div>
+          </div>
+
+          <div class="refs-panel">
+            <h2>UI/UX &amp; Recommendation System References</h2>
+            <div class="refs-grid">
+              <article class="ref-card">
+                <span class="ref-tag">Discovery Grid</span>
+                <h3>Pinterest</h3>
+                <p>Masonry visual grid, progressive-disclosure hover overlays, quick-save affordances, and "More Like This" item-to-item similarity exploration.</p>
+                <a href="https://newsroom.pinterest.com/" target="_blank" rel="noopener noreferrer">Pinterest Reference ↗</a>
+              </article>
+              <article class="ref-card">
+                <span class="ref-tag">Rows &amp; Explainability</span>
+                <h3>Netflix</h3>
+                <p>Themed horizontal carousels, "Because you liked…" contextual rows, match percentage indicators, and modal detail previews without losing scroll position.</p>
+                <a href="https://research.netflix.com/research-area/recommendations" target="_blank" rel="noopener noreferrer">Netflix Research ↗</a>
+              </article>
+              <article class="ref-card">
+                <span class="ref-tag">Taste Loop &amp; Serendipity</span>
+                <h3>Spotify</h3>
+                <p>Fast onboarding taste quiz, explicit Like/Hide signals, and wildcard serendipity injection (15% exploration bonus) to avoid filter bubbles.</p>
+                <a href="https://engineering.atspotify.com/" target="_blank" rel="noopener noreferrer">Spotify Engineering ↗</a>
+              </article>
+              <article class="ref-card">
+                <span class="ref-tag">Research Principle</span>
+                <h3>Nielsen Norman Group</h3>
+                <p>Explainable recommendation tags, frictionless negative feedback ("Not interested" + Undo), and transparent state persistence.</p>
+                <a href="https://www.nngroup.com/" target="_blank" rel="noopener noreferrer">NN/g UX Research ↗</a>
+              </article>
+              <article class="ref-card">
+                <span class="ref-tag">CC0 Photo Sources</span>
+                <h3>Openverse, Wikimedia &amp; Museums</h3>
+                <p>Aggregated open-license photography from Openverse (<code>cc0,pdm</code>), Wikimedia Commons, Smithsonian, The Met, Rijksmuseum, Cleveland Museum, Rawpixel, StockSnap, and Flickr CC0.</p>
+                <a href="https://api.openverse.org/v1/" target="_blank" rel="noopener noreferrer">Openverse API ↗</a>
+              </article>
+              <article class="ref-card">
+                <span class="ref-tag">License Standard</span>
+                <h3>Creative Commons Zero</h3>
+                <p>Public Domain Dedication (CC0 1.0) &amp; Public Domain Mark (PDM 1.0). No paywalls, no tracking, full respect for creators.</p>
+                <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Deed ↗</a>
+              </article>
+            </div>
+          </div>
+
+          <div class="section-head" style="margin-top: 28px;">
+            <div>
+              <h2>Photo-by-Photo Attribution Table (<span id="credits-count">0</span> items)</h2>
+              <p>Includes local image preview, original source title, creator, verified license badge, and direct landing page link.</p>
+            </div>
+            <select id="credits-source-filter" class="select-clean" aria-label="Filter credits by source">
+              <option value="all">All Sources</option>
+            </select>
+          </div>
+          <div class="credits-table-wrap">
+            <table class="credits-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>OnlyPans Title / Original Title</th>
+                  <th>Creator</th>
+                  <th>License</th>
+                  <th>Source</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="credits-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <strong>OnlyPans</strong> — Strictly wholesome cookware parody. Zero dependencies. Ready for GitHub Pages.
+        </div>
+        <div class="footer-links">
+          <button class="link-btn" data-nav="credits">CC0 Credits</button>
+          <button class="link-btn" id="btn-footer-refs">UX References</button>
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0</a>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn is-active" data-nav="home">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="mobile-nav-btn" data-nav="explore">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Explore</span>
+    </button>
+    <button class="mobile-nav-btn" data-nav="creators">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+      <span>Creators</span>
+    </button>
+    <button class="mobile-nav-btn" data-nav="saved">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      <span>Saved</span>
+    </button>
+    <button class="mobile-nav-btn" data-nav="credits">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <span>CC0</span>
+    </button>
+  </nav>
+
+  <!-- Detail Modal ("Behind the Lid") -->
+  <dialog id="pan-modal" class="modal pan-modal" aria-labelledby="modal-title">
+    <button class="modal-close" data-close="pan-modal" aria-label="Close modal">×</button>
+    <div id="pan-modal-body"></div>
+  </dialog>
+
+  <!-- Taste Quiz Modal ("Find Your Pan-mate") -->
+  <dialog id="quiz-modal" class="modal quiz-modal" aria-labelledby="quiz-title">
+    <button class="modal-close" data-close="quiz-modal" aria-label="Close quiz">×</button>
+    <div id="quiz-modal-body"></div>
+  </dialog>
+
+  <!-- UX References Modal -->
+  <dialog id="refs-modal" class="modal refs-modal" aria-labelledby="refs-title">
+    <button class="modal-close" data-close="refs-modal" aria-label="Close references">×</button>
+    <div class="modal-pad">
+      <span class="pill-blue">Architecture &amp; Inspiration</span>
+      <h2 id="refs-title" style="margin:10px 0 8px;">How OnlyPans Recommends Stuff</h2>
+      <p class="muted">No backend and no tracking cookies. Scoring runs in vanilla JS directly in your browser:</p>
+      <div class="algo-formula">
+        <code>score(pan) = 0.30 · TasteQuizMatch + 0.30 · LikedSimilarity + 0.15 · CreatorFollow + 0.15 · TagAffinity + 0.10 · Popularity + SerendipityBoost - HidePenalty</code>
+      </div>
+      <ul class="refs-bullet-list">
+        <li><strong>Pinterest pattern:</strong> Responsive masonry grid, minimal text cards, quick-save hover overlay, and instant "More Like This" item similarity rail inside every modal.</li>
+        <li><strong>Netflix pattern:</strong> Segmented horizontal carousels ("For You", "Because you liked…", "Wildcard Picks"), match score badges, and explainable "Why this pan?" labels.</li>
+        <li><strong>Spotify pattern:</strong> 3-step taste quiz to solve cold-start, direct Like/Save/Hide feedback loops, and serendipity exploration so you don't only see cast iron forever.</li>
+        <li><strong>NN/g UX guidelines:</strong> Frictionless negative feedback ("Not interested" + Undo toast) and persistent client-side state via <code>localStorage</code>.</li>
+        <li><strong>Open Provenance:</strong> Every image carries its verified <code>CC0 1.0</code> / <code>Public Domain</code> badge, original title, creator, license deed, and source landing URL.</li>
+      </ul>
+      <div style="display:flex; gap:10px; margin-top:18px; flex-wrap:wrap;">
+        <button class="btn-primary" id="btn-refs-to-credits">Open Full CC0 Credits</button>
+        <button class="btn-secondary" data-close="refs-modal">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Stack -->
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data/pans.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
